@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="Main.js" defer></script>
+</head>
+<body>
+    <h1>Tic Tac Toe</h1>
+
+    <section id="scoreboard" aria-label="Score">
+        <div id="p1Card" class="player p1 active">
+            <span class="name">Player 1 (X)</span>
+            <span id="score1" class="score">0</span>
+        </div>
+        <div id="p2Card" class="player p2">
+            <span class="name">Player 2 (O)</span>
+            <span id="score2" class="score">0</span>
+        </div>
+    </section>
+
+    <p id="statusText" class="p1" aria-live="polite">Player 1's turn</p>
+
+    <div id="board">
+        <button type="button" id="squareOne" aria-label="Square 1"></button>
+        <button type="button" id="squareTwo" aria-label="Square 2"></button>
+        <button type="button" id="squareThree" aria-label="Square 3"></button>
+
+        <button type="button" id="squareFour" aria-label="Square 4"></button>
+        <button type="button" id="squareFive" aria-label="Square 5"></button>
+        <button type="button" id="squareSix" aria-label="Square 6"></button>
+
+        <button type="button" id="squareSeven" aria-label="Square 7"></button>
+        <button type="button" id="squareEight" aria-label="Square 8"></button>
+        <button type="button" id="squareNine" aria-label="Square 9"></button>
+    </div>
+
+    <div id="controls">
+        <button type="button" id="replay">Play again</button>
+        <button type="button" id="resetScores">Reset scores</button>
+    </div>
+</body>
+</html>

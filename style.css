@@ -1,0 +1,158 @@
+body {
+    min-height: 100vh;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background: #eef1f6;
+    color: #111827;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+h1,
+.score,
+#board {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+/* Player colors */
+.p1 { color: #1d4ed8; }
+.p2 { color: #b43c0a; }
+
+/* Score cards */
+#scoreboard {
+    width: 100%;
+    max-width: 384px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 16px;
+    background: white;
+    border: 3px solid transparent;
+    border-radius: 14px;
+}
+
+/* Outlines the card of whoever's turn it is */
+.player.active {
+    border-color: currentColor;
+}
+
+.name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.score {
+    color: #111827;
+    font-size: 40px;
+    font-weight: 700;
+}
+
+#statusText {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Board */
+#board {
+    width: 100%;
+    max-width: 384px;
+    aspect-ratio: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Every button directly under #board becomes one grid cell */
+#board > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 2px 0 #c9d0dc;
+    font-family: inherit;
+    font-size: 64px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#board > button:disabled {
+    cursor: default;
+}
+
+/* Add these classes from JavaScript to color the marks */
+#board > button.x { color: #1d4ed8; }
+#board > button.o { color: #b43c0a; }
+#board > button.x.win { background: #cfdcfb; }
+#board > button.o.win { background: #fbd9c6; }
+
+/* Centers the "Game Over" message that replaces the squares */
+#board > div {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    place-self: center;
+    font-size: 40px;
+    font-weight: 700;
+}
+
+/* Replay and reset */
+#controls {
+    width: 100%;
+    max-width: 384px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+#controls button {
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#replay {
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    border-radius: 12px;
+    background: #111827;
+    color: white;
+    font-size: 17px;
+}
+
+#resetScores {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    background: transparent;
+    color: #4b5563;
+    font-size: 15px;
+    text-decoration: underline;
+}
+
+button:focus-visible {
+    outline: 3px solid #111827;
+    outline-offset: 3px;
+}
